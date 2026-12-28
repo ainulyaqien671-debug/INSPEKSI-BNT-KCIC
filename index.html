@@ -1,102 +1,27 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Laporan Pemeriksaan Tim</title>
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Laporan Pemeriksaan Tim</title>
 <style>
-:root{font-family:Arial,sans-serif;color:#172033;background:#f3f5f8}
-*{box-sizing:border-box}body{margin:0;padding:24px 14px}
-main{max-width:900px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
-h1{font-size:24px;margin:0 0 6px}.sub{color:#64748b;font-size:14px}
-.card{background:white;border:1px solid #e2e8f0;border-radius:14px;padding:20px;margin:14px 0;box-shadow:0 3px 14px #0f172a08}
-h2{font-size:17px;margin:0 0 16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
-.field{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}.field.full{grid-column:1/-1}
-label{font-size:13px;font-weight:700}
-input,textarea{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;font-size:14px;background:#fff}
-textarea{min-height:95px;resize:vertical}
-.actions{display:flex;gap:10px;flex-wrap:wrap}
-button{border:0;border-radius:9px;padding:12px 17px;font-weight:700;cursor:pointer}
-.primary{background:#155eef;color:#fff}.light{background:#eef2f7;color:#172033}
-#photos-preview{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px;margin-top:12px}
-.thumb{position:relative}.thumb img{width:100%;height:110px;object-fit:cover;border-radius:8px;border:1px solid #e2e8f0}
-.thumb button{position:absolute;right:5px;top:5px;padding:4px 8px;background:#fff;color:#b91c1c}
-#preview{display:none;background:#fff;color:#111827;padding:30px;border:1px solid #ddd;border-radius:8px;margin-top:18px}
-#preview h2{text-align:center;font-size:20px;margin:0 0 24px}
-.rowdata{display:grid;grid-template-columns:155px 12px 1fr;gap:6px;margin:0 0 11px;font-size:13px;line-height:1.55;white-space:pre-wrap}
-.ptitle{font-weight:bold;margin:18px 0 8px;font-size:14px}.ptext{font-size:13px;line-height:1.6;white-space:pre-wrap}
-#doc-photos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-#doc-photos img{width:100%;height:210px;object-fit:contain;border:1px solid #ddd}
-.closing{font-size:13px;line-height:1.6;margin-top:24px}
-footer{text-align:center;color:#64748b;font-size:12px;margin:22px}
-@media(max-width:600px){.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}#preview{padding:18px}.rowdata{grid-template-columns:115px 8px 1fr}}
-@media print{
- @page{size:A4;margin:14mm}
- body{background:#fff;padding:0}
- body *{visibility:hidden}
- #preview,#preview *{visibility:visible}
- #preview{display:block!important;position:absolute;left:0;top:0;width:100%;margin:0;padding:0;border:0}
- #doc-photos img{break-inside:avoid}
- .ptitle,.rowdata{break-inside:avoid}
-}
-</style>
-</head>
-<body>
-<main>
- <div class="top"><div><h1>Laporan Pemeriksaan Tim</h1><div class="sub">Formulir kegiatan, hasil pemeriksaan, dan dokumentasi foto.</div></div><div class="sub">Format A4 · Ekspor PDF</div></div>
- <section class="card">
-  <h2>01 · Informasi Kegiatan</h2>
-  <div class="grid">
-   <div class="field full"><label for="judul">Judul Tim</label><input id="judul" placeholder="Contoh: TIM 1 – PEMERIKSAAN JEMBATAN"></div>
-   <div class="field full"><label for="agenda">Agenda</label><input id="agenda" placeholder="Agenda kegiatan pemeriksaan"></div>
-   <div class="field"><label for="tanggal">Hari / Tanggal</label><input id="tanggal" placeholder="Contoh: Senin, 28 Desember 2026"></div>
-   <div class="field"><label for="lokasi">Lokasi</label><input id="lokasi" placeholder="Lokasi pemeriksaan"></div>
-   <div class="field full"><label for="personil">Personil Bertugas</label><textarea id="personil" placeholder="1. Nama personil&#10;2. Nama personil"></textarea></div>
-   <div class="field full"><label for="item">Item Pemeriksaan</label><textarea id="item" placeholder="Tuliskan item-item yang diperiksa..."></textarea></div>
-  </div>
- </section>
- <section class="card">
-  <h2>02 · Hasil Pemeriksaan</h2>
-  <div class="field"><label for="hasil">Hasil</label><textarea id="hasil" style="min-height:130px" placeholder="Tuliskan hasil pemeriksaan, kondisi lapangan, jumlah temuan, dan detail kerusakan..."></textarea></div>
-  <div class="field"><label for="catatan">Catatan</label><textarea id="catatan" placeholder="Catatan tambahan atau tindak lanjut..."></textarea></div>
- </section>
- <section class="card">
-  <h2>03 · Dokumentasi Foto</h2>
-  <div class="field"><label for="photos">Pilih foto (bisa lebih dari satu)</label><input id="photos" type="file" accept="image/*" multiple></div>
-  <div id="photo-count" class="sub">Belum ada foto dipilih.</div><div id="photos-preview"></div>
- </section>
- <div class="actions"><button class="primary" id="make-preview">Lihat Preview Laporan</button><button class="light" id="reset">Reset Form</button></div>
- <section id="preview">
-  <h2 id="p-judul">JUDUL TIM</h2><div id="p-fields"></div>
-  <div class="ptitle">Hasil:</div><div id="p-hasil" class="ptext"></div>
-  <div class="ptitle">Catatan:</div><div id="p-catatan" class="ptext"></div>
-  <div class="closing">Demikian laporan yang dapat disampaikan, terimakasih atas perhatiannya.<br><br><b>Dokumentasi terlampir.</b></div>
-  <div id="doc-photos"></div>
- </section>
- <div class="actions" id="print-actions" style="display:none;margin-top:12px"><button class="primary" onclick="window.print()">Cetak / Simpan sebagai PDF</button></div>
- <footer>Aplikasi Laporan Pemeriksaan Tim</footer>
-</main>
-<script>
-const $=id=>document.getElementById(id);
-let selected=[];
-const labels=[['Agenda','agenda'],['Hari / Tanggal','tanggal'],['Lokasi','lokasi'],['Personil Bertugas','personil'],['Item Pemeriksaan','item']];
-const get=id=>$(id).value.trim()||'-';
+*{box-sizing:border-box}body{margin:0;padding:22px 14px;background:#f3f5f8;color:#172033;font-family:Arial,sans-serif}main{max-width:900px;margin:auto}.card{background:white;border:1px solid #ddd;border-radius:13px;padding:18px;margin:14px 0}h1{font-size:24px}h2{font-size:17px}label{display:block;font-size:13px;font-weight:bold;margin:12px 0 6px}input,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}textarea{min-height:90px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btn{border:0;border-radius:8px;padding:11px 15px;font-weight:bold;cursor:pointer;margin:4px 4px 4px 0}.blue{background:#155eef;color:white}.gray{background:#edf1f6;color:#172033}.red{background:#fee2e2;color:#991b1b}.item{background:#f8fafc;border:1px solid #dbe3ee;border-radius:10px;padding:13px;margin:12px 0}.hint{font-size:12px;color:#64748b}.itemtop{display:flex;justify-content:space-between;align-items:center;gap:8px}#preview{display:none;background:white;color:#111;padding:28px;margin-top:18px}#preview h2{text-align:center}.row{display:grid;grid-template-columns:150px 10px 1fr;gap:5px;font-size:13px;margin:9px 0;white-space:pre-wrap}.pitem{margin:18px 0;break-inside:avoid}.pitem b{font-size:14px}.pitem p{font-size:13px;white-space:pre-wrap;line-height:1.5}.pics{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pics img{width:100%;height:190px;object-fit:contain;border:1px solid #ddd}.close{font-size:13px;line-height:1.6;margin-top:24px}@media(max-width:600px){.grid{grid-template-columns:1fr}.row{grid-template-columns:110px 8px 1fr}#preview{padding:14px}}@media print{@page{size:A4;margin:14mm}body *{visibility:hidden}#preview,#preview *{visibility:visible}#preview{display:block!important;position:absolute;left:0;top:0;width:100%;margin:0;padding:0}.pitem{break-inside:avoid}}
+</style></head><body><main>
+<h1>Laporan Pemeriksaan Tim</h1><p class="hint">Formulir kegiatan, hasil pemeriksaan, dan dokumentasi foto per item.</p>
+<section class="card"><h2>01 · Informasi Kegiatan</h2>
+<label>Judul Tim</label><input id="judul" placeholder="Contoh: TIM 1 – PEMERIKSAAN JEMBATAN">
+<label>Agenda</label><input id="agenda" placeholder="Agenda kegiatan pemeriksaan">
+<div class="grid"><div><label>Hari / Tanggal</label><input id="tanggal" placeholder="Hari, tanggal"></div><div><label>Lokasi</label><input id="lokasi" placeholder="Lokasi pemeriksaan"></div></div>
+<label>Personil Bertugas</label><textarea id="personil" placeholder="1. Nama personil&#10;2. Nama personil"></textarea>
+<label>Item Pemeriksaan</label><textarea id="item" placeholder="Tuliskan item-item yang diperiksa"></textarea></section>
+<section class="card"><h2>02 · Hasil Pemeriksaan & Dokumentasi per Item</h2><p class="hint">Tambahkan item untuk setiap temuan. Foto pada item akan muncul tepat di bawah uraian item tersebut di PDF.</p><div id="items"></div><button class="btn gray" id="add">＋ Tambah Item Hasil Pemeriksaan</button></section>
+<section class="card"><h2>03 · Catatan</h2><label>Catatan</label><textarea id="catatan" placeholder="Catatan tambahan atau tindak lanjut"></textarea></section>
+<button class="btn blue" id="previewBtn">Lihat Preview Laporan</button><button class="btn gray" id="reset">Reset Form</button>
+<section id="preview"><h2 id="pjudul"></h2><div id="pfields"></div><h3>Hasil Pemeriksaan:</h3><div id="pitems"></div><h3>Catatan:</h3><p id="pcatatan" style="font-size:13px;white-space:pre-wrap"></p><div class="close">Demikian laporan yang dapat disampaikan, terimakasih atas perhatiannya.<br><br><b>Dokumentasi terlampir.</b></div></section>
+<div id="printbtn" style="display:none"><button class="btn blue" onclick="window.print()">Cetak / Simpan sebagai PDF</button></div>
+</main><script>
+const $=id=>document.getElementById(id);let data=[],seq=1;
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function renderPhotos(){
- $('photo-count').textContent=selected.length?selected.length+' foto dipilih.':'Belum ada foto dipilih.';
- $('photos-preview').innerHTML='';
- selected.forEach((file,i)=>{let url=URL.createObjectURL(file),el=document.createElement('div');el.className='thumb';el.innerHTML='<img src="'+url+'" alt="Preview foto"><button type="button" aria-label="Hapus foto">×</button>';el.querySelector('button').onclick=()=>{selected.splice(i,1);renderPhotos()};$('photos-preview').append(el)});
-}
-$('photos').addEventListener('change',e=>{selected.push(...Array.from(e.target.files).filter(f=>f.type.startsWith('image/')));renderPhotos();e.target.value=''});
-$('make-preview').onclick=()=>{
- $('p-judul').textContent=get('judul').toUpperCase();
- $('p-fields').innerHTML=labels.map(([label,id])=>'<div class="rowdata"><b>'+label+'</b><span>:</span><span>'+esc(get(id))+'</span></div>').join('');
- $('p-hasil').textContent=get('hasil');$('p-catatan').textContent=get('catatan');
- $('doc-photos').innerHTML='';
- selected.forEach(file=>{let img=document.createElement('img');img.src=URL.createObjectURL(file);img.alt='Dokumentasi pemeriksaan';$('doc-photos').append(img)});
- $('preview').style.display='block';$('print-actions').style.display='flex';$('preview').scrollIntoView({behavior:'smooth'});
-};
-$('reset').onclick=()=>{if(!confirm('Hapus seluruh isian dan foto?'))return;document.querySelectorAll('input:not([type=file]),textarea').forEach(el=>el.value='');selected=[];$('photos').value='';renderPhotos();$('preview').style.display='none';$('print-actions').style.display='none'};
-</script>
-</body>
-</html>
+function addItem(){data.push({id:seq++,text:'',photos:[]});draw()}
+function draw(){const host=$('items');host.innerHTML='';data.forEach((d,i)=>{let el=document.createElement('div');el.className='item';el.innerHTML=`<div class="itemtop"><b>Item Hasil Pemeriksaan ${i+1}</b><button class="btn red" data-del="${d.id}" type="button">Hapus</button></div><label>Uraian hasil / temuan</label><textarea data-text="${d.id}" placeholder="Contoh: Ditemukan cover dust rusak sebanyak 2 pcs pada lokasi ...">${esc(d.text)}</textarea><label>Dokumentasi foto untuk item ini</label><input type="file" accept="image/*" multiple data-file="${d.id}"><p class="hint">${d.photos.length} foto dipilih untuk item ini.</p><div class="hint" data-photo="${d.id}"></div>`;host.append(el);el.querySelector('[data-text]').oninput=e=>d.text=e.target.value;el.querySelector('[data-file]').onchange=e=>{d.photos.push(...Array.from(e.target.files).filter(f=>f.type.startsWith('image/')));draw()};el.querySelector('[data-del]').onclick=()=>{if(data.length===1){alert('Minimal satu item hasil pemeriksaan.');return}data=data.filter(x=>x.id!==d.id);draw()}})}
+function imgData(file){return new Promise((ok,no)=>{let r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(file)})}
+$('add').onclick=addItem;
+$('previewBtn').onclick=async()=>{$('pjudul').textContent=($('judul').value||'JUDUL TIM').toUpperCase();let fields=[['Agenda','agenda'],['Hari / Tanggal','tanggal'],['Lokasi','lokasi'],['Personil Bertugas','personil'],['Item Pemeriksaan','item']];$('pfields').innerHTML=fields.map(([n,id])=>`<div class="row"><b>${n}</b><span>:</span><span>${esc($(id).value||'-')}</span></div>`).join('');$('pitems').innerHTML='';for(let i=0;i<data.length;i++){let d=data[i],sec=document.createElement('div');sec.className='pitem';let b=document.createElement('b');b.textContent='Hasil '+(i+1);let p=document.createElement('p');p.textContent=d.text.trim()||'-';sec.append(b,p);if(d.photos.length){let pics=document.createElement('div');pics.className='pics';for(let f of d.photos){let im=document.createElement('img');im.src=await imgData(f);im.alt='Dokumentasi item '+(i+1);pics.append(im)}sec.append(pics)}$('pitems').append(sec)}$('pcatatan').textContent=$('catatan').value||'-';$('preview').style.display='block';$('printbtn').style.display='block';$('preview').scrollIntoView({behavior:'smooth'})};
+$('reset').onclick=()=>{if(!confirm('Hapus seluruh isian dan foto?'))return;document.querySelectorAll('input,textarea').forEach(x=>x.value='');data=[];seq=1;addItem();$('preview').style.display='none';$('printbtn').style.display='none'};addItem();
+</script></body></html>
